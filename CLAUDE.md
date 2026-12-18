@@ -39,6 +39,8 @@ Plus one sub-page that is **not** an `<x-dc>` document:
 
 - **`portfolio/airtable-operations-and-finance/index.html`** (serves `/portfolio/airtable-operations-and-finance/`) — the Airtable Operations & Finance case study. Plain static HTML + CSS + one vanilla script. Not in the five-link global nav (deliberately); reached from the "View full case study →" link on the Airtable card on both `/` (Featured Work) and `/portfolio/`, and listed in `sitemap.xml`. Full details under Case study page below.
 
+**Canonical URLs use the trailing slash** (`/about/`, `/contact/`, `/thank-you/`, …) to match the live redirect target; keep canonical, `og:url`, sitemap and internal links in the same form.
+
 **URL structure:** Each non-home page lives in its own folder as `index.html` (e.g. `about/index.html`) so GitHub Pages serves a clean path (`/about`) that matches the `<link rel="canonical">` tag already baked into each page — no more filename/canonical mismatch. Consequence: **every internal link and asset reference must be a root-absolute path** (`/about`, `/support.js`, `/n8n.svg`, `url('/workbench.jpg')`), never relative (`About.dc.html`, `./support.js`) — a relative path that works from the repo root breaks the moment it's loaded from inside `/about/`. When adding a new page, mirror this: create `<slug>/index.html`, and use `/`-prefixed paths for everything. GitHub Pages 301-redirects `/about` → `/about/` (no trailing slash → trailing slash); this is normal and matches local testing via `python -m http.server`. There are no redirects from the old flat filenames (`About.dc.html` etc.) — those now 404.
 
 Nav links point at `/`, `/about`, `/portfolio`, `/services`, `/contact` — the active page's link is bold `#111827` with a purple underline; inactive links are `rgba(17,24,39,0.6)`. This is set manually per file, not computed.
@@ -77,7 +79,7 @@ All asset files live flat at the repo root (never duplicated into the page folde
 - **`workbench.jpg`** — Used twice: About page story section (`opacity: 0.30`) and Home "Featured Work" section as a `background-attachment: fixed` image under a white gradient overlay on desktop (disabled via `background-attachment: scroll` below 768px — fixed backgrounds jump/reposition on mobile as the browser chrome resizes during scroll)
 - **`blueprint-grid.jpg`** — Portfolio page background, `opacity: 0.15`, rotated 180° via `transform`
 - **`brighton-chamber-logo.png`** — Contact page `// local community` pillar only, `height: 80px`
-- **`blk-bx-logo.svg.svg`** — Footer logo on every page (`height: 36px`, `object-fit: contain`); also the `og:image` meta value, which uses a *fully-qualified* URL (`https://dannymaddock.com/blk-bx-logo.svg.svg`) rather than root-relative, since OG tags are resolved by external crawlers, not the browser
+- **`dm-logo.svg`** — Footer mark on every page (`height: 36px`) and the favicon (`<link rel="icon">`): black rounded square with purple "DM" monogram. **`og-image.png`** (1200×630) is the `og:image` on every page, always as a *fully-qualified* URL (`https://dannymaddock.com/og-image.png`) since OG tags are resolved by external crawlers. The old BLK BX logo was retired (decision logged 11 Sep 2026) — don't reintroduce the BLK BX name in public-facing markup.
 - **Tool/platform logos** — flat SVGs at repo root (no `platform-logos/` subfolder in this build): `n8n, make, zapier, airtable, notion, chatgpt, claude, gemini, perplexity, google_workspace, slack, bubble, twilio, stripe, hubspot, calendly, framer, google-sheets, upwork, contra, airtable`. `fiverr.svg` and `malt.svg` exist as assets but aren't referenced by any deployed page (only by the orphaned `Portfolio Current.dc.html` draft).
 - **`support.js`** — Generated runtime, not a design asset. Do not hand-edit (see Runtime above).
 
@@ -106,7 +108,7 @@ All asset files live flat at the repo root (never duplicated into the page folde
 
 **Services page:** 3 prose spec sections (not the old rail/dot spec-list), each with an italic one-line tagline and a `//`-prefixed bullet list, followed by a labelled 4-row toolkit grid (`#toolkit`) grouped Automation/Intelligence/Operations/Infrastructure.
 
-**Footer:** Identical on all 5 pages (and reproduced as plain HTML on the case-study page) — `blk-bx-logo.svg.svg` + `© 2026 BLK BX. Built with precision.`, space-between, no legal links.
+**Footer:** Identical on all 5 pages (and reproduced as plain HTML on the case-study page) — `dm-logo.svg` + `© 2026 Danny Maddock. Built with precision.`, space-between, no legal links.
 
 ## Case study page (`portfolio/airtable-operations-and-finance/`)
 
