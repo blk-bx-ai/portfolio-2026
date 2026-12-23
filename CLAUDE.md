@@ -139,6 +139,19 @@ Built from the `design_handoff_airtable_case_study/` v4 prototype, but recreated
 
 **Testing locally:** serve over HTTP (`python -m http.server`) — the in-app browser pane can stall CSS transitions and `requestAnimationFrame` when it isn't painting, so measure layout with transitions disabled and don't trust a frozen generator as a real bug.
 
+## Lead generation pages (`portfolio/lead-generation/`)
+
+A hub plus three full case studies, all plain static HTML (no `<x-dc>` runtime), styled like the Airtable case study page and sharing one stylesheet and one script:
+
+- `/portfolio/lead-generation/` (hub: three project cards, kept/changed list, a short inbound-screening mention, FAQ, `BreadcrumbList` + `CollectionPage` JSON-LD)
+- `email-finder/` (client build for a yoga business), `discovery-system/` (Danny's own system developed from it), `outbound-pipeline/` (the outbound pipeline for a new lead generation agency). Each has `BreadcrumbList` + `Article` JSON-LD and is in `sitemap.xml`.
+- Not in the global nav; reached from the lead discovery card on `/portfolio/` and the Automation section on `/services/`.
+- `lg.css` (base block copied from the Airtable page, plus the new components) and `lg.js` (reveal-on-scroll, count-up numbers, and the interactive demos) are loaded with a `?v=` cache-bust: after changing either, commit it, then bump `?v=` in all four pages to `git log -1 --format=%h -- portfolio/lead-generation/lg.js portfolio/lead-generation/lg.css`.
+- Interactions are driven by markup: `.sim` (a row of `.node[data-step]` plus `.choice[data-path][data-end][data-title][data-text]` buttons and a `.result`), `[data-qb]` query builder, `[data-queue]` paced upload queue, `[data-cmp]` break-a-stage, `[data-fields]` field explorer and `[data-inboxes]`. All copy is in the HTML, so the pages read fully without JavaScript. Demo examples are fictional and labelled as such.
+- The outbound pipeline diagram is `gtm-outbound-pipeline.svg` at the repo root.
+
+Content rules: clients stay anonymised (no agency, label, yoga business or school names, domains or inbox names), only real facts and settings from Danny's write-ups (no invented results or screenshots; the numbers shown are configuration values, not outcomes), and the school's "80%" data-entry claim is never used anywhere. Add real send/bounce/reply figures to the outbound page when Danny has them.
+
 ## Deployment
 
 GitHub Pages serving `master` at the repo root, custom domain via `CNAME` (`dannymaddock.com`). Pushing to `master` deploys immediately — there is no staging/preview step.

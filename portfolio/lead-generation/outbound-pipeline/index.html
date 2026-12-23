@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Hosted Outbound Lead Generation Pipeline on n8n: Case Study | Danny Maddock</title>
+  <meta name="description" content="How I built cold email infrastructure and a self-hosted n8n pipeline that researches, scores and checks prospects before any campaign sends.">
+  <link rel="canonical" href="https://dannymaddock.com/portfolio/lead-generation/outbound-pipeline/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Outbound lead generation infrastructure — Danny Maddock">
+  <meta property="og:description" content="Deliverability first, then a self-hosted n8n pipeline that researches, scores and checks prospects before any campaign sends.">
+  <meta property="og:url" content="https://dannymaddock.com/portfolio/lead-generation/outbound-pipeline/">
+  <meta property="og:image" content="https://dannymaddock.com/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/dm-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/portfolio/lead-generation/lg.css?v=da16662">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://dannymaddock.com/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lead generation",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Outbound pipeline",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/outbound-pipeline/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Outbound lead generation infrastructure",
+      "description": "How I built cold email infrastructure and a self-hosted n8n pipeline that researches, scores and checks prospects before any campaign sends.",
+      "author": {
+        "@type": "Person",
+        "name": "Danny Maddock",
+        "url": "https://dannymaddock.com/"
+      },
+      "mainEntityOfPage": "https://dannymaddock.com/portfolio/lead-generation/outbound-pipeline/"
+    }
+  ]
+}
+  </script>
+  <script src="/portfolio/lead-generation/lg.js?v=da16662" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="dac5d32b-0af2-4e4a-9d23-ffa6eaa5a9c3"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+      </ul>
+      <details class="mobile-nav">
+        <summary aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><a href="/portfolio/lead-generation/">Lead generation</a><span aria-hidden="true">/</span><span aria-current="page">Outbound lead generation infrastructure</span></nav>
+        <div class="row" style="margin-top:56px">
+          <div class="rail hero-rail"><div class="mono">// client build</div><div class="mono before-list">// order of work<br><span>1 deliverability<br>2 discovery<br>3 research<br>4 scoring<br>5 enrichment<br>6 safety checks<br>7 replies</span></div></div>
+          <div class="content">
+            <h1>outbound that starts with <span class="purple">the inbox</span>, not the send button</h1>
+            <div class="hero-meta">
+              <p class="intro">A new lead generation agency needed outbound it could trust from day one. I built the whole chain: email deliverability first, then a self-hosted pipeline that finds, researches, scores and checks prospects before any campaign sends.</p>
+              <dl class="facts"><dt>client</dt><dd>A new lead generation agency</dd><dt>platform</dt><dd>n8n and PostgreSQL</dd><dt>hosting</dt><dd>Private cloud server</dd><dt>live since</dt><dd>10 December 2026</dd><dt>replies</dt><dd>Every one read by a person</dd><dt>results</dt><dd>None reported yet</dd></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop1-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 01 walkthrough</div>
+          <div class="stop-label"><span>Foundations /<br>Deliverability</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop1-title">Deliverability before anything else</h2>
+          <p class="stop-copy">Cold email is a funnel. Mail that never reaches an inbox is never read, so the first thing I built was the sending foundation: separate sending domains and several warmed-up inboxes with daily limits, with mail records checked by script.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <figure class="diagram" style="margin:0">
+            <img src="/gtm-outbound-pipeline.svg" width="1200" height="500" loading="lazy" decoding="async" alt="Diagram of the outbound pipeline. Deliverability is built first: separate sending domains, several warmed-up inboxes with daily limits, and mail records checked by script. Then leads are discovered from public business directories, researched with every finding quoted, enriched within a credit cap, checked for suppression and duplicates then routed, and replies are read by a person with opt-outs suppressed.">
+          </figure>
+          <div class="panel" data-inboxes style="margin-top:14px">
+            <div class="panel-head"><span class="mono">// capacity grows by adding inboxes · <span data-inbox-count>3</span> now</span><span class="fictional">Illustrative</span></div>
+            <div class="inboxes">
+              <div class="inbox">Inbox 1<small>warmed up · daily limit</small></div>
+              <div class="inbox">Inbox 2<small>warmed up · daily limit</small></div>
+              <div class="inbox">Inbox 3<small>warmed up · daily limit</small></div>
+            </div>
+            <div class="btn-row" style="margin-top:16px"><button type="button" class="btn" data-add-inbox>Add an inbox</button></div>
+          </div>
+          <div class="hint-line"><span>Separate sending domains. Mail records are checked by script.</span><span>More capacity means more inboxes, not more pressure on each one.</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop2-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 02 walkthrough</div>
+          <div class="stop-label"><span>Research /<br>Evidence</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop2-title">Research that shows its working</h2>
+          <p class="stop-copy">Discovery runs on scheduled searches of public business directories, skipping anything already seen or owned by a group already covered. The research stage then reads each company’s pages, and every finding must come with its source. Try three outcomes.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel sim" data-autoplay>
+            <div class="panel-head"><span class="mono">// research with evidence</span><span class="fictional">Fictional example finding</span></div>
+            <blockquote style="margin:0 0 18px;padding:14px 16px;border-left:3px solid var(--purple);background:#faf9f7;font-size:14px;line-height:1.55;letter-spacing:0"><strong>Finding:</strong> Example Ltd is hiring.<br><span style="color:var(--muted)">Source quote: “We are growing the team and recruiting two engineers this quarter.”</span></blockquote>
+            <div class="flow">
+              <div class="node" data-step="read"><span class="n">01</span><b>Source reader</b><span>Company pages and PDFs. Respects robots.txt.</span></div>
+              <div class="node" data-step="extract"><span class="n">02</span><b>AI extraction</b><span>Every finding carries a verbatim source quote.</span></div>
+              <div class="node" data-step="ch"><span class="n">03</span><b>Companies House</b><span>Registered company details checked.</span></div>
+              <div class="node" data-step="score"><span class="n">04</span><b>Scoring</b><span>Signals such as hiring and fundraising.</span></div>
+              <div class="node" data-step="verdict"><span class="n">05</span><b>Verdict</b><span>Kept, or excluded.</span></div>
+            </div>
+            <div class="choices" role="group" aria-label="Examples">
+              <button type="button" class="choice" aria-pressed="false" data-path="read,extract,ch,score,verdict" data-end="ok" data-title="Kept and scored" data-text="The finding has a source quote and the company checks out, so it counts towards the score.">Finding with a quote</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="read,extract,ch,score,verdict" data-end="stop" data-title="Excluded: weak evidence" data-text="Records with weak evidence are excluded rather than guessed at, so they never reach a campaign.">Weak evidence</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="read" data-end="stop" data-title="Not read" data-text="The source reader respects robots.txt. A site that blocks it is not read.">Site blocks robots.txt</button>
+            </div>
+            <div class="result" aria-live="polite">Choose an example above.</div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop3-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 03 walkthrough</div>
+          <div class="stop-label"><span>Safety /<br>Checks and routing</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop3-title">Checked before it can send</h2>
+          <p class="stop-copy">Contact details are found in sequence within a credit cap on each run. Then every lead is checked against the suppression list, the sending platform’s blocklist and duplicates, before it is routed to a campaign by sector and company size.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel sim" data-autoplay>
+            <div class="panel-head"><span class="mono">// before a lead reaches a campaign</span><span class="fictional">Pick a lead</span></div>
+            <div class="flow">
+              <div class="node" data-step="supp"><span class="n">check 1</span><b>Suppression list</b><span>Opt-outs and bounces are never contacted.</span></div>
+              <div class="node" data-step="block"><span class="n">check 2</span><b>Platform blocklist</b><span>The sending platform’s own blocklist.</span></div>
+              <div class="node" data-step="dup"><span class="n">check 3</span><b>Duplicates</b><span>Nobody enters twice.</span></div>
+              <div class="node" data-step="route"><span class="n">route</span><b>Campaign</b><span>By sector and company size.</span><em class="node-sub"></em></div>
+            </div>
+            <div class="choices" role="group" aria-label="Examples">
+              <button type="button" class="choice" aria-pressed="false" data-path="supp,block,dup,route" data-end="ok" data-title="Routed to a named campaign" data-text="A named contact goes to a named campaign, chosen by sector and company size." data-subs='{"route": "named campaign"}'>Named contact</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="supp,block,dup,route" data-end="ok" data-title="Routed to a generic campaign" data-text="A generic mailbox goes to a generic campaign instead." data-subs='{"route": "generic campaign"}'>Generic mailbox</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="supp" data-end="stop" data-title="Held at the suppression list" data-text="The lead is never contacted.">On the suppression list</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="supp,block" data-end="stop" data-title="Held at the blocklist" data-text="The sending platform’s blocklist stops the lead before upload.">On the blocklist</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="supp,block,dup" data-end="stop" data-title="Held as a duplicate" data-text="The lead is already in the system, so it is not added again.">Duplicate</button>
+            </div>
+            <div class="result" aria-live="polite">Choose an example above.</div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop4-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 04 walkthrough</div>
+          <div class="stop-label"><span>Replies /<br>Opt-outs</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop4-title">What happens after the send</h2>
+          <p class="stop-copy">Replies are polled every two hours. Opt-outs and bounces are suppressed automatically, finished sequences get a six-month cooling-off period, and a person reads every reply.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel sim" data-autoplay>
+            <div class="panel-head"><span class="mono">// after the send</span><span class="fictional">Pick an outcome</span></div>
+            <div class="flow">
+              <div class="node" data-step="poll"><span class="n">01</span><b>Replies polled</b><span>Every two hours.</span></div>
+              <div class="node" data-step="person"><span class="n">02</span><b>A person reads it</b><span>No AI is used on reply text.</span></div>
+              <div class="node" data-step="suppress"><span class="n">03</span><b>Suppressed</b><span>Opt-outs and bounces, automatically.</span></div>
+              <div class="node" data-step="cool"><span class="n">04</span><b>Cooling-off</b><span>Six months after a finished sequence.</span></div>
+            </div>
+            <div class="choices" role="group" aria-label="Examples">
+              <button type="button" class="choice" aria-pressed="false" data-path="poll,person" data-end="ok" data-title="Read by a person" data-text="Every reply is read by a person. Nothing is classified or answered by an AI model.">A reply arrives</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="poll,suppress" data-end="hold" data-title="Suppressed automatically" data-text="The address is added to the suppression list and the sending platform’s blocklist, so it is not contacted again.">An opt-out arrives</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="poll,suppress" data-end="hold" data-title="Suppressed automatically" data-text="The address is added to the suppression list and the blocklist, so the system does not keep sending to a bad address.">A bounce arrives</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="cool" data-end="hold" data-title="Cooling-off" data-text="A finished sequence starts a six-month cooling-off period before that contact can be approached again.">A sequence finishes</button>
+            </div>
+            <div class="result" aria-live="polite">Choose an example above.</div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="dark" style="margin-top:112px" aria-labelledby="dark-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:10px"><div class="mono">// 01 by the numbers</div></div>
+          <div class="content">
+            <h2 class="h2" id="dark-title">the safeguards, <span class="purple">in numbers</span></h2>
+            <p class="trace-lead">These are the rules the pipeline runs on. They are what keep sending safe while the agency scales.</p>
+            <dl class="bignums"><div><dt>stages, built in order</dt><dd data-count="7" data-suffix="">7</dd></div><div><dt>checks on every lead</dt><dd data-count="3" data-suffix="">3</dd></div><div><dt>hours between reply checks</dt><dd data-count="2" data-suffix="">2</dd></div><div><dt>months of cooling-off</dt><dd data-count="6" data-suffix="">6</dd></div></dl>
+            <p class="trace-note">These are settings, not results. Campaigns have been live since 10 December 2026, and it is too early to report send, bounce or reply figures. I will add them here when there are enough to be honest about.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="handover reveal" aria-labelledby="handover-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:12px"><div class="mono">// 02 handover</div></div>
+          <div class="content">
+            <h2 class="h2" id="handover-title">self-hosted, so the <span class="purple">data stays put</span></h2>
+            <div class="handover-body">
+              <p>The pipeline runs on n8n and PostgreSQL on a private cloud server. That keeps the research, the suppression list and the lead records in one place the agency controls, rather than spread across per-task subscription tools. It is still being extended as the agency adds new audiences.</p>
+              <ul class="checklist"><li>self-hosted n8n<span aria-hidden="true">✓</span></li><li>PostgreSQL data store<span aria-hidden="true">✓</span></li><li>verbatim source quotes<span aria-hidden="true">✓</span></li><li>a person reads every reply<span aria-hidden="true">✓</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="margin-bottom:96px" aria-labelledby="tools-title">
+      <div class="row">
+        <div class="rail"><div class="mono">// 03 stack</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="tools-title">what it is built with</h2>
+          <p class="stop-copy">n8n and PostgreSQL, Instantly for sending, Hunter for contact details, the Claude API for extracting findings, and the Companies House API. Read more about <a href="/services/#service-self-hosted" style="text-decoration:underline">private and self-hosted systems</a>.</p>
+          <div style="display:flex;gap:18px;align-items:center;margin-top:20px"><img src="/n8n.svg" alt="n8n" height="24" style="height:24px;width:auto"><img src="/claude.svg" alt="Claude" height="24" style="height:24px;width:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="min-height:0"></div>
+          <div class="content cta-body">
+            <div>
+              <h2 id="cta-title">want outbound that <span class="purple">protects your reputation</span>?</h2>
+              <p>Tell me who you want to reach and how you send today. We’ll work out what has to be in place before the first email goes out.</p>
+            </div>
+            <a class="cta-btn" href="/contact/">Let's talk <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="wrap"><nav class="pager" aria-label="More lead generation projects"><a href="/portfolio/lead-generation/discovery-system/">← A reusable discovery system</a><a href="/portfolio/lead-generation/">All lead generation projects</a><span></span></nav></div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><img src="/dm-logo.svg" alt="Danny Maddock" width="36" height="36" loading="lazy"><p>© 2026 Danny Maddock. Built with precision.</p></div></footer>
+</body>
+</html>
