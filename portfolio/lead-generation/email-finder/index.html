@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Email Finding with Make, Perplexity and Hunter: Case Study | Danny Maddock</title>
+  <meta name="description" content="How I built a Make pipeline that finds teachers from public sources, verifies their emails with Hunter and enrols them into email sequences for a yoga business.">
+  <link rel="canonical" href="https://dannymaddock.com/portfolio/lead-generation/email-finder/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Email finder for a yoga business — Danny Maddock">
+  <meta property="og:description" content="A Make pipeline that finds teachers from public sources, verifies emails and enrols them into sequences.">
+  <meta property="og:url" content="https://dannymaddock.com/portfolio/lead-generation/email-finder/">
+  <meta property="og:image" content="https://dannymaddock.com/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/dm-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/portfolio/lead-generation/lg.css?v=dev">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://dannymaddock.com/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lead generation",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Email finder",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/email-finder/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Automated email finding for a yoga business",
+      "description": "How I built a Make pipeline that finds teachers from public sources, verifies their emails with Hunter and enrols them into email sequences for a yoga business.",
+      "author": {
+        "@type": "Person",
+        "name": "Danny Maddock",
+        "url": "https://dannymaddock.com/"
+      },
+      "mainEntityOfPage": "https://dannymaddock.com/portfolio/lead-generation/email-finder/"
+    }
+  ]
+}
+  </script>
+  <script src="/portfolio/lead-generation/lg.js?v=dev" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="dac5d32b-0af2-4e4a-9d23-ffa6eaa5a9c3"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+      </ul>
+      <details class="mobile-nav">
+        <summary aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><a href="/portfolio/lead-generation/">Lead generation</a><span aria-hidden="true">/</span><span aria-current="page">Email finder for a yoga business</span></nav>
+        <div class="row" style="margin-top:56px">
+          <div class="rail hero-rail"><div class="mono">// client build</div><div class="mono before-list">// before, per teacher<br><span>research<br>email lookup<br>verification<br>enrolment<br>each by hand</span></div></div>
+          <div class="content">
+            <h1>from hand-built lists to a pipeline that <span class="purple">finds, checks and enrols</span></h1>
+            <div class="hero-meta">
+              <p class="intro">A yoga business wanted to grow its email list with verified teachers worldwide, but had no scalable way to find them. I built a pipeline on Make that finds teachers from public sources, checks every email and enrols them into sequences, steered from a spreadsheet the client controls.</p>
+              <dl class="facts"><dt>client</dt><dd>A yoga business with a large email list</dd><dt>platform</dt><dd>Make, two scenarios</dd><dt>sources</dt><dd>Public web data only</dd><dt>email check</dt><dd>Hunter, confidence 85 or more</dd><dt>pacing</dt><dd>15 minutes between uploads</dd><dt>handover</dt><dd>SOP and two video walkthroughs</dd></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop1-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 01 walkthrough</div>
+          <div class="stop-label"><span>Search /<br>Query builder</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop1-title">Searches the client controls</h2>
+          <p class="stop-copy">Locations and search templates sit in two tabs of a Google Sheet, each with an Active toggle. The system combines every active location with every active template into a pool of searches, then works through the pool so every query gets its turn. The client can move focus to a new region without touching the automation. Try it below.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel" data-qb>
+            <div class="panel-head"><span class="mono">// query builder · two tabs of one sheet</span><span class="fictional">Illustrative example, not the client’s real searches</span></div>
+            <div class="qb-cols">
+              <div>
+                <div class="mono" style="margin-bottom:10px">locations</div>
+                <label class="tog"><input type="checkbox" data-qb-loc value="London, UK" checked><span>London, UK</span></label>
+                <label class="tog"><input type="checkbox" data-qb-loc value="Lisbon, Portugal" checked><span>Lisbon, Portugal</span></label>
+                <label class="tog"><input type="checkbox" data-qb-loc value="Toronto, Canada"><span>Toronto, Canada</span></label>
+              </div>
+              <div>
+                <div class="mono" style="margin-bottom:10px">search templates</div>
+                <label class="tog"><input type="checkbox" data-qb-tpl value="yoga teachers in [LOCATION]" checked><span>yoga teachers in [LOCATION]</span></label>
+                <label class="tog"><input type="checkbox" data-qb-tpl value="yoga teacher training in [LOCATION]" checked><span>yoga teacher training in [LOCATION]</span></label>
+              </div>
+              <div>
+                <div class="mono" style="margin-bottom:10px">query pool</div>
+                <ul class="qb-pool" data-qb-pool aria-live="polite"></ul>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:16px"><button type="button" class="btn" data-qb-run>Run next query</button></div>
+            <div class="qb-log" data-qb-log aria-live="polite"></div>
+          </div>
+          <div class="hint-line"><span>Each toggle is an Active switch. Untick one and the pool rebuilds.</span><span>Never-run queries go first, then the oldest run wins.</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop2-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 02 walkthrough</div>
+          <div class="stop-label"><span>Discovery /<br>Verification</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop2-title">From a name to a verified email</h2>
+          <p class="stop-copy">Each query goes to Perplexity, which returns teacher names, websites, companies and specialties. Every name is then checked, looked up in Hunter and filtered. Hunter looks for business-domain emails only. Pick an example to see where it ends up.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel sim" data-autoplay>
+            <div class="panel-head"><span class="mono">// one name, start to finish</span><span class="fictional">Pick an example</span></div>
+            <div class="flow">
+              <div class="node" data-step="discover"><span class="n">01</span><b>Perplexity</b><span>Finds teachers from public sources</span></div>
+              <div class="node" data-step="store"><span class="n">02</span><b>Seen before?</b><span>Checked against a Data Store</span></div>
+              <div class="node" data-step="master"><span class="n">03</span><b>Already a contact?</b><span>Checked against the client’s existing list</span></div>
+              <div class="node" data-step="hunter"><span class="n">04</span><b>Hunter</b><span>Finds a business-domain email</span><em class="node-sub"></em></div>
+              <div class="node" data-step="score"><span class="n">05</span><b>Confidence</b><span>Only 85 or more goes forward</span></div>
+              <div class="node" data-step="log"><span class="n">06</span><b>Data Log</b><span>Every result gets a status</span><em class="node-sub"></em></div>
+              <div class="node" data-step="upload"><span class="n">07</span><b>Upload queue</b><span>Picked up by the second scenario</span></div>
+            </div>
+            <div class="choices" role="group" aria-label="Example teachers">
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store,master,hunter,score,log,upload" data-end="ok" data-title="Logged as new_lead" data-text="A confident business email was found, so the upload scenario picks it up." data-subs='{"hunter": "domain lookup", "log": "new_lead"}'>Website known</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store,master,hunter,score,log,upload" data-end="ok" data-title="Logged as new_lead" data-text="With no website, Hunter searches by company name instead, and the result is held to the same confidence rule." data-subs='{"hunter": "company name lookup", "log": "new_lead"}'>Company name only</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store" data-end="hold" data-title="Skipped" data-text="Every name is recorded once processed, so the same teacher is never run through the pipeline twice.">Seen before</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store,master,log" data-end="hold" data-title="Logged as already_exists" data-text="The teacher is already one of the client’s contacts, so nothing is uploaded." data-subs='{"log": "already_exists"}'>Already a contact</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store,master,hunter,log" data-end="hold" data-title="Logged as no_email" data-text="Hunter found no business email, so nothing is uploaded. Adjusting the search templates can improve the hit rate on later runs." data-subs='{"hunter": "nothing found", "log": "no_email"}'>No email found</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="discover,store,master,hunter,score,log" data-end="hold" data-title="Logged, but not uploaded" data-text="The email was found but the confidence was below 85. It stays in the log and is not picked up for upload." data-subs='{"hunter": "domain lookup"}'>Low confidence</button>
+            </div>
+            <div class="result" aria-live="polite">Choose an example above to follow it through.</div>
+            <p class="fictional" style="margin:12px 0 0">Log statuses: new_lead · no_email · already_exists · error</p>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop3-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 03 walkthrough</div>
+          <div class="stop-label"><span>Enrolment /<br>Upload queue</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop3-title">Paced, so one bad record never blocks the rest</h2>
+          <p class="stop-copy">A second scenario picks up qualified leads and adds each one to the client’s email platform with the right tag and sequence. Uploads are spaced 15 minutes apart to respect rate limits and protect deliverability. If a record fails, it is marked as an error and skipped, and the queue carries on.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel" data-queue data-n="5">
+            <div class="panel-head"><span class="mono">// upload scenario</span><span class="q-clock" aria-live="polite">+0 min</span></div>
+            <div class="queue" aria-label="Upload queue"></div>
+            <div class="btn-row" style="margin-top:16px">
+              <button type="button" class="btn" data-queue-play>Start the queue</button>
+              <button type="button" class="btn ghost" data-queue-fail>Make the next upload fail</button>
+              <button type="button" class="btn ghost" data-queue-reset>Reset</button>
+            </div>
+            <div class="qb-log" data-queue-msg aria-live="polite"></div>
+          </div>
+          <div class="hint-line"><span>Time is sped up. In the real system each upload is 15 minutes after the last.</span><span class="fictional">Example leads, not client data</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="dark" style="margin-top:112px" aria-labelledby="dark-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:10px"><div class="mono">// 01 by the numbers</div></div>
+          <div class="content">
+            <h2 class="h2" id="dark-title">the rules it runs on, <span class="purple">in numbers</span></h2>
+            <p class="trace-lead">These are the settings the system runs on. They are what keeps the list clean and the sending safe.</p>
+            <dl class="bignums"><div><dt>Make scenarios</dt><dd data-count="2" data-suffix="">2</dd></div><div><dt>minimum Hunter confidence</dt><dd data-count="85" data-suffix="+">85+</dd></div><div><dt>minutes between uploads</dt><dd data-count="15" data-suffix="">15</dd></div><div><dt>log statuses</dt><dd data-count="4" data-suffix="">4</dd></div></dl>
+            <p class="trace-note">These are settings, not results. No outcome figures are published for this project. The system works only from public sources, with no login scraping and no LinkedIn automation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="handover reveal" aria-labelledby="handover-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:12px"><div class="mono">// 02 handover</div></div>
+          <div class="content">
+            <h2 class="h2" id="handover-title">built to be run by the <span class="purple">client</span>, not by me</h2>
+            <div class="handover-body">
+              <p>The client steers the system from the spreadsheet and the email platform. A written SOP and two short video walkthroughs cover adding and prioritising locations, adding search templates, switching the scenarios on and off, changing the schedule, raising the discovery rate, how teachers are added to a campaign, how people who never open are unsubscribed, and what each tab of the Data Log shows.</p>
+              <ul class="checklist"><li>written SOP<span aria-hidden="true">✓</span></li><li>video walkthrough: queries and schedule<span aria-hidden="true">✓</span></li><li>video walkthrough: enrolment and logs<span aria-hidden="true">✓</span></li><li>public sources only<span aria-hidden="true">✓</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="margin-bottom:96px" aria-labelledby="tools-title">
+      <div class="row">
+        <div class="rail"><div class="mono">// 03 stack</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="tools-title">what it is built with</h2>
+          <p class="stop-copy">Make for both scenarios, Perplexity for discovery, Hunter for finding and verifying emails, Google Sheets for the query builder and the log, a Make Data Store for processed names, and the Systeme.io API for enrolment. Error handling uses Make’s break and resume handlers.</p>
+          <div style="display:flex;gap:18px;align-items:center;margin-top:20px"><img src="/make.svg" alt="Make" height="24" style="height:24px;width:auto"><img src="/perplexity.svg" alt="Perplexity" height="24" style="height:24px;width:auto"><img src="/google-sheets.svg" alt="Google Sheets" height="24" style="height:24px;width:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="min-height:0"></div>
+          <div class="content cta-body">
+            <div>
+              <h2 id="cta-title">want a pipeline that <span class="purple">feeds itself</span>?</h2>
+              <p>Tell me who you want to reach and where your list comes from today. We’ll work out what a discovery pipeline should check before anything is added.</p>
+            </div>
+            <a class="cta-btn" href="/contact/">Let's talk <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="wrap"><nav class="pager" aria-label="More lead generation projects"><a href="/portfolio/lead-generation/">← Lead generation overview</a><a href="/portfolio/lead-generation/">All lead generation projects</a><a href="/portfolio/lead-generation/discovery-system/">A reusable discovery system →</a></nav></div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><img src="/dm-logo.svg" alt="Danny Maddock" width="36" height="36" loading="lazy"><p>© 2026 Danny Maddock. Built with precision.</p></div></footer>
+</body>
+</html>

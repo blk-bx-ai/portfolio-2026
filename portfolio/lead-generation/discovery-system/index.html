@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Reusable Lead Discovery System in Make and Airtable: Case Study | Danny Maddock</title>
+  <meta name="description" content="How I rebuilt a lead discovery pipeline with Airtable as the control layer and four chained Make scenarios, so a failure in one stage never stops the rest.">
+  <link rel="canonical" href="https://dannymaddock.com/portfolio/lead-generation/discovery-system/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A reusable lead discovery system — Danny Maddock">
+  <meta property="og:description" content="Airtable as the control layer and four chained Make scenarios, so a failure in one stage never stops the rest.">
+  <meta property="og:url" content="https://dannymaddock.com/portfolio/lead-generation/discovery-system/">
+  <meta property="og:image" content="https://dannymaddock.com/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/dm-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/portfolio/lead-generation/lg.css?v=dev">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://dannymaddock.com/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lead generation",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Discovery system",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/discovery-system/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "A reusable lead discovery system",
+      "description": "How I rebuilt a lead discovery pipeline with Airtable as the control layer and four chained Make scenarios, so a failure in one stage never stops the rest.",
+      "author": {
+        "@type": "Person",
+        "name": "Danny Maddock",
+        "url": "https://dannymaddock.com/"
+      },
+      "mainEntityOfPage": "https://dannymaddock.com/portfolio/lead-generation/discovery-system/"
+    }
+  ]
+}
+  </script>
+  <script src="/portfolio/lead-generation/lg.js?v=dev" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="dac5d32b-0af2-4e4a-9d23-ffa6eaa5a9c3"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+      </ul>
+      <details class="mobile-nav">
+        <summary aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><a href="/portfolio/lead-generation/">Lead generation</a><span aria-hidden="true">/</span><span aria-current="page">A reusable discovery system</span></nav>
+        <div class="row" style="margin-top:56px">
+          <div class="rail hero-rail"><div class="mono">// own build</div><div class="mono before-list">// first build<br><span>query tabs in a sheet<br>one scenario, one router<br>a failure stops everything</span></div></div>
+          <div class="content">
+            <h1>from one big scenario to <span class="purple">four small ones</span></h1>
+            <div class="hero-meta">
+              <p class="intro">After the email finder for a client, I rebuilt the same discovery-to-enrolment flow for myself. Airtable controls the searches, four chained Make scenarios do the work, and a problem in one stage no longer stops the others.</p>
+              <dl class="facts"><dt>type</dt><dd>My own build</dd><dt>developed from</dt><dd>The email finder for a client</dd><dt>platform</dt><dd>Make and Airtable</dd><dt>stages</dt><dd>4 chained scenarios</dd><dt>control fields</dt><dd>6 on every search record</dd><dt>results</dt><dd>None claimed: no client</dd></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop1-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 01 walkthrough</div>
+          <div class="stop-label"><span>Architecture /<br>Why not a router?</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop1-title">Break a stage and see what stops</h2>
+          <p class="stop-copy">As the number of query types grew, the first build’s single router turned into deeply nested filters that were hard to trace and fragile to change. The rebuild replaces the router with chained scenarios that each have one responsibility. Break a stage in each version to see the difference.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel" data-cmp>
+            <div class="panel-head"><span class="mono">// break a stage</span><span class="fictional">Simplified. Click any stage to make it fail.</span></div>
+            <div class="cmpwrap">
+              <div class="lane shared" data-mode="shared" data-idle="Click a stage to break it." data-fail="One failure inside the router stops the whole scenario. With nested filters, it is hard to see where it went wrong.">
+                <h3>First build</h3>
+                <p>One scenario with a router. Every stage sits inside it.</p>
+                <div class="stages">
+                  <button type="button" class="stage"><span>Discovery</span><em>running</em></button>
+                  <button type="button" class="stage"><span>De-duplication</span><em>running</em></button>
+                  <button type="button" class="stage"><span>Email finding</span><em>running</em></button>
+                  <button type="button" class="stage"><span>Enrolment</span><em>running</em></button>
+                </div>
+                <div class="lane-note" aria-live="polite"></div>
+              </div>
+              <div class="lane" data-mode="isolated" data-idle="Click a stage to break it." data-fail="Only this stage stops. It can be debugged and restarted on its own.">
+                <h3>Rebuild</h3>
+                <p>Four scenarios, one job each, linked by data stores.</p>
+                <div class="stages">
+                  <button type="button" class="stage"><span>Query fetcher</span><em>running</em></button>
+                  <button type="button" class="stage"><span>Discovery</span><em>running</em></button>
+                  <button type="button" class="stage"><span>Verification</span><em>running</em></button>
+                  <button type="button" class="stage"><span>Enrolment</span><em>running</em></button>
+                </div>
+                <div class="lane-note" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:16px"><button type="button" class="btn ghost" data-cmp-reset>Reset</button></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop2-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 02 walkthrough</div>
+          <div class="stop-label"><span>Control /<br>Airtable</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop2-title">Searches as records, not sheet formulas</h2>
+          <p class="stop-copy">Locations, search templates, priorities and run status live as structured Airtable records. Make reads a filtered view and writes progress back, so the base shows what ran and when. Tap a field to see what it does.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel" data-fields>
+            <div class="panel-head"><span class="mono">// Airtable · search records</span><span class="fictional">Illustrative rows. Tap a field name.</span></div>
+            <div class="fields" role="group" aria-label="Fields">
+              <button type="button" aria-pressed="false" data-col="location" data-info="The target geography for the search.">Location</button>
+              <button type="button" aria-pressed="false" data-col="template" data-info="A reference to the Perplexity prompt template used for the search.">Search Template</button>
+              <button type="button" aria-pressed="false" data-col="priority" data-info="Run order. A higher priority runs first.">Priority</button>
+              <button type="button" aria-pressed="false" data-col="status" data-info="Active, Paused or Complete. Make reads only a filtered view of the records that are in play.">Status</button>
+              <button type="button" aria-pressed="false" data-col="last" data-info="A timestamp written back by Make each time the search runs.">Last Run</button>
+              <button type="button" aria-pressed="false" data-col="count" data-info="A running total of the leads discovered by that search, also written back by Make.">Results Count</button>
+            </div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th data-col="location">Location</th><th data-col="template">Search Template</th><th data-col="priority">Priority</th><th data-col="status">Status</th><th data-col="last">Last Run</th><th data-col="count">Results Count</th></tr></thead>
+              <tbody>
+                <tr><td data-col="location">Example location 1</td><td data-col="template">Template A</td><td data-col="priority">High</td><td data-col="status"><span class="chip ok">Active</span></td><td data-col="last">written by Make</td><td data-col="count">written by Make</td></tr>
+                <tr><td data-col="location">Example location 2</td><td data-col="template">Template A</td><td data-col="priority">Medium</td><td data-col="status"><span class="chip ok">Active</span></td><td data-col="last">written by Make</td><td data-col="count">written by Make</td></tr>
+                <tr><td data-col="location">Example location 3</td><td data-col="template">Template B</td><td data-col="priority">Low</td><td data-col="status"><span class="chip hold">Paused</span></td><td data-col="last">written by Make</td><td data-col="count">written by Make</td></tr>
+              </tbody>
+            </table></div>
+            <div class="field-info" aria-live="polite"></div>
+          </div>
+          <div class="hint-line"><span>Operators change configuration in an Airtable interface, not in scenario settings.</span><span class="fictional">No real searches shown</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="stop3-title">
+      <div class="row">
+        <div class="rail">
+          <div class="mono" style="margin-bottom:14px">// 03 walkthrough</div>
+          <div class="stop-label"><span>Pipeline /<br>Four scenarios</span></div>
+        </div>
+        <div class="content">
+          <h2 class="stop-title" id="stop3-title">One responsibility per scenario</h2>
+          <p class="stop-copy">Scenarios hand work to each other through data stores rather than router modules. That keeps each stage small enough to read, test and restart in isolation.</p>
+        </div>
+      </div>
+      <figure style="margin:36px 0 0">
+        <div class="tray">
+          <div class="panel sim" data-autoplay>
+            <div class="panel-head"><span class="mono">// four scenarios, one job each</span><span class="fictional">Follow a search through</span></div>
+            <div class="flow">
+              <div class="node" data-step="s1"><span class="n">scenario 1</span><b>Query fetcher</b><span>Pulls the next active query record from Airtable and writes a job to the data store.</span></div>
+              <div class="node" data-step="s2"><span class="n">scenario 2</span><b>Discovery</b><span>Reads the job, runs the Perplexity search and writes the raw leads back.</span></div>
+              <div class="node" data-step="s3"><span class="n">scenario 3</span><b>Verification</b><span>Pulls unverified leads, runs Hunter and flags the results.</span></div>
+              <div class="node" data-step="s4"><span class="n">scenario 4</span><b>Enrolment</b><span>Picks up verified leads and upserts them to the CRM or email platform.</span></div>
+            </div>
+            <div class="choices" role="group" aria-label="Examples">
+              <button type="button" class="choice" aria-pressed="false" data-path="s1,s2,s3,s4" data-end="ok" data-title="Run complete" data-text="Each stage did its own job and handed over through a data store. The results and any errors are logged against the record in Airtable.">Follow one search through</button>
+              <button type="button" class="choice" aria-pressed="false" data-path="s1,s2,s3" data-end="stop" data-title="Stopped at verification" data-text="The earlier stages already finished and their results are safe. Only verification needs attention, and it can be restarted on its own.">Break scenario 3</button>
+            </div>
+            <div class="result" aria-live="polite">Choose an example above.</div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap reveal" style="margin-top:96px" aria-labelledby="changed-title">
+      <div class="row">
+        <div class="rail"><div class="mono" style="margin-bottom:14px">// 04 what changed</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="changed-title">the first build, improved six ways</h2>
+          <p class="stop-copy">The discovery, de-duplication, email checking and pacing stayed the same in principle. What changed was how the system is controlled, split up, logged and recovered.</p>
+        </div>
+      </div>
+      <div style="margin-top:32px;overflow-x:auto"><table class="cmp">
+        <thead><tr><th scope="col">Area</th><th scope="col">First build</th><th scope="col">Rebuild</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Area">Query management</td><td data-h="First build">Google Sheets, dependent on formulas</td><td data-h="Rebuild">Airtable, structured and view-filtered</td></tr>
+          <tr><td data-h="Area">Scenario architecture</td><td data-h="First build">One scenario with a router</td><td data-h="Rebuild">Chained independent scenarios</td></tr>
+          <tr><td data-h="Area">Error isolation</td><td data-h="First build">A router failure stops everything</td><td data-h="Rebuild">A stage failure is isolated and restartable</td></tr>
+          <tr><td data-h="Area">Config updates</td><td data-h="First build">Editing the sheet, which is fragile</td><td data-h="Rebuild">An Airtable interface</td></tr>
+          <tr><td data-h="Area">Logging</td><td data-h="First build">Sheets and a Make Data Store</td><td data-h="Rebuild">Airtable as the single source of truth</td></tr>
+          <tr><td data-h="Area">Auditability</td><td data-h="First build">Tab-based and manual</td><td data-h="Rebuild">Record-level and timestamped</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="dark" style="margin-top:112px" aria-labelledby="dark-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:10px"><div class="mono">// 01 by the numbers</div></div>
+          <div class="content">
+            <h2 class="h2" id="dark-title">designed so a failure stays <span class="purple">small</span></h2>
+            <p class="trace-lead">The numbers here describe the design. They are what make it easier to debug, restart and audit.</p>
+            <dl class="bignums"><div><dt>chained scenarios</dt><dd data-count="4" data-suffix="">4</dd></div><div><dt>fields on each search record</dt><dd data-count="6" data-suffix="">6</dd></div><div><dt>source of truth for logs</dt><dd data-count="1" data-suffix="">1</dd></div></dl>
+            <p class="trace-note">These are design facts, not results. This is my own tool, so there are no client results to report, and none are claimed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="handover reveal" aria-labelledby="handover-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="padding-top:12px"><div class="mono">// 02 handover</div></div>
+          <div class="content">
+            <h2 class="h2" id="handover-title">a tool I use, and <span class="purple">can hand over</span></h2>
+            <div class="handover-body">
+              <p>I built this for my own use, developed from the lessons of the client build. It keeps the same safeguards as the original: AI-powered discovery from public sources, de-duplication against existing contacts, low-confidence emails filtered out, and pacing between stages to protect deliverability. What it adds is a cleaner way to run it.</p>
+              <ul class="checklist"><li>AI-powered discovery<span aria-hidden="true">✓</span></li><li>de-duplication<span aria-hidden="true">✓</span></li><li>confidence filter<span aria-hidden="true">✓</span></li><li>pacing between stages<span aria-hidden="true">✓</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="margin-bottom:96px" aria-labelledby="tools-title">
+      <div class="row">
+        <div class="rail"><div class="mono">// 03 stack</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="tools-title">what it is built with</h2>
+          <p class="stop-copy">Make, Airtable, Perplexity and Hunter, with Make Data Stores linking the stages. See the <a href="/services/#service-automation" style="text-decoration:underline">automation and integration</a> service for how I work.</p>
+          <div style="display:flex;gap:18px;align-items:center;margin-top:20px"><img src="/make.svg" alt="Make" height="24" style="height:24px;width:auto"><img src="/airtable.svg" alt="Airtable" height="24" style="height:24px;width:auto"><img src="/perplexity.svg" alt="Perplexity" height="24" style="height:24px;width:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="min-height:0"></div>
+          <div class="content cta-body">
+            <div>
+              <h2 id="cta-title">need a pipeline that <span class="purple">fails small</span>?</h2>
+              <p>Tell me how you find and verify prospects today. We’ll work out which parts should be separate, so one problem never stops the rest.</p>
+            </div>
+            <a class="cta-btn" href="/contact/">Let's talk <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="wrap"><nav class="pager" aria-label="More lead generation projects"><a href="/portfolio/lead-generation/email-finder/">← Email finder for a yoga business</a><a href="/portfolio/lead-generation/">All lead generation projects</a><a href="/portfolio/lead-generation/outbound-pipeline/">Outbound lead generation infrastructure →</a></nav></div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><img src="/dm-logo.svg" alt="Danny Maddock" width="36" height="36" loading="lazy"><p>© 2026 Danny Maddock. Built with precision.</p></div></footer>
+</body>
+</html>

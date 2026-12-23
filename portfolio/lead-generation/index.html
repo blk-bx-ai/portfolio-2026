@@ -1,77 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lead Generation Systems: Email Finder, Discovery, Outbound | Danny Maddock</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Generation Systems: Email Finder, Discovery, Outbound | Danny Maddock</title>
   <meta name="description" content="Three lead generation systems I have built: an email finder for a client, my own discovery system developed from it, and a self-hosted outbound pipeline.">
-  <meta property="og:title" content="Lead Generation Systems — Danny Maddock">
-  <meta property="og:description" content="An email finder for a client, a discovery system built from it, and a self-hosted outbound pipeline, built with Make, Airtable and n8n.">
+  <link rel="canonical" href="https://dannymaddock.com/portfolio/lead-generation/">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Lead Generation Systems — Danny Maddock">
+  <meta property="og:description" content="An email finder for a client, a discovery system built from it, and a self-hosted outbound pipeline.">
   <meta property="og:url" content="https://dannymaddock.com/portfolio/lead-generation/">
   <meta property="og:image" content="https://dannymaddock.com/og-image.png">
-  <link rel="icon" href="/dm-logo.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://dannymaddock.com/portfolio/lead-generation/">
   <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/dm-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    body { margin: 0; font-family: 'Outfit', -apple-system, sans-serif; letter-spacing: -0.02em; color: #111827; }
-    h1, h2, h3 { letter-spacing: -0.04em; margin: 0; }
-    a { color: oklch(58% 0.19 292); text-decoration: none; }
-    a:hover { color: oklch(50% 0.19 292); }
-    .skip-link { position: absolute; left: 16px; top: -80px; z-index: 1000; background: #111827; color: #fff; padding: 12px 16px; border-radius: 8px; font-weight: 700; }
-    .skip-link:focus { top: 12px; color: #fff; }
-    :focus-visible { outline: 3px solid oklch(58% 0.19 292); outline-offset: 3px; }
-    .breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; font-size: 13px; color: rgba(17,24,39,0.7); margin: 0 0 32px; }
-    .breadcrumb a { color: rgba(17,24,39,0.7); font-weight: 600; }
-    .jump { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 28px 0 0; padding: 0; }
-    .jump a { display: inline-block; padding: 8px 16px; border: 1px solid rgba(17,24,39,0.12); border-radius: 999px; font-size: 14px; font-weight: 600; color: #111827; background: #fff; }
-    .jump a:hover { border-color: oklch(58% 0.19 292); color: oklch(50% 0.19 292); }
-    .project { padding: 40px; background: #fff; border: 1px solid rgba(17,24,39,0.08); border-radius: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); scroll-margin-top: 84px; }
-    .project h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
-    .project .label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(50% 0.19 292); margin: 0 0 10px; }
-    .project h3 { font-size: 1.05rem; font-weight: 700; margin: 28px 0 10px; }
-    .project p { font-size: 1rem; line-height: 1.7; color: rgba(17,24,39,0.72); margin: 0 0 14px; }
-    .project ul, .project ol { margin: 0 0 14px; padding-left: 22px; color: rgba(17,24,39,0.72); line-height: 1.7; }
-    .project li { margin-bottom: 8px; }
-    .project li strong { color: #111827; }
-    .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
-    .logos img { height: 24px; width: auto; }
-    .tools { font-size: 0.9rem !important; color: rgba(17,24,39,0.7) !important; }
-    .diagram { margin: 24px 0 8px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(17,24,39,0.08); }
-    .diagram img { display: block; width: 100%; height: auto; }
-    .faq dt { font-weight: 700; font-size: 1.05rem; margin: 24px 0 6px; }
-    .faq dd { margin: 0; font-size: 1rem; line-height: 1.7; color: rgba(17,24,39,0.72); }
-    .build-link:hover { background: oklch(50% 0.19 292) !important; color: #fff !important; transform: translateY(-2px); }
-    @media (prefers-reduced-motion: reduce) { .build-link:hover { transform: none; } }
-    @media (max-width: 768px) {
-      #nav-menu { position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid rgba(17,24,39,0.08); padding: 16px 32px !important; display: none !important; }
-      #nav-menu.open { display: flex !important; }
-      #nav-menu li { border-bottom: 1px solid rgba(17,24,39,0.08); padding: 12px 0; }
-      #nav-menu li:last-child { border-bottom: none; }
-      #nav-toggle { display: block !important; }
-      .intro-section { padding: 48px 20px 64px !important; }
-      .intro-section h1 { font-size: clamp(1.8rem, 6vw, 2.6rem) !important; }
-      .project { padding: 24px; }
-      .project h2 { font-size: 1.3rem; }
-    }
-    @media print {
-      @page { margin: 0.5cm; }
-      *, *::before, *::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transition: none !important; }
-    }
-    .portfolio-blueprint {
-      background: url('/blueprint-grid-fallback-2560.jpg') center/cover no-repeat;
-      background-image: image-set(url('/blueprint-grid-mobile-960.webp') type('image/webp'), url('/blueprint-grid-fallback-2560.jpg') type('image/jpeg'));
-    }
-    @media (min-width: 600px) {
-      .portfolio-blueprint { background-image: image-set(url('/blueprint-grid-tablet-1536.webp') type('image/webp'), url('/blueprint-grid-fallback-2560.jpg') type('image/jpeg')); }
-    }
-    @media (min-width: 900px) {
-      .portfolio-blueprint { background-image: image-set(url('/blueprint-grid-desktop-2560.webp') type('image/webp'), url('/blueprint-grid-fallback-2560.jpg') type('image/jpeg')); }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/portfolio/lead-generation/lg.css?v=dev">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,246 +25,191 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://dannymaddock.com/portfolio/" },
-        { "@type": "ListItem", "position": 2, "name": "Lead generation systems", "item": "https://dannymaddock.com/portfolio/lead-generation/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://dannymaddock.com/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lead generation",
+          "item": "https://dannymaddock.com/portfolio/lead-generation/"
+        }
       ]
     },
     {
       "@type": "CollectionPage",
       "name": "Lead generation systems",
-      "description": "Three lead generation systems built by Danny Maddock: an email finder for a client, a discovery system developed from it, and a self-hosted outbound pipeline.",
+      "description": "Three lead generation systems I have built: an email finder for a client, my own discovery system developed from it, and a self-hosted outbound pipeline.",
       "url": "https://dannymaddock.com/portfolio/lead-generation/",
-      "author": { "@type": "Person", "name": "Danny Maddock", "url": "https://dannymaddock.com/" },
+      "author": {
+        "@type": "Person",
+        "name": "Danny Maddock",
+        "url": "https://dannymaddock.com/"
+      },
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Automated teacher discovery and email finding", "url": "https://dannymaddock.com/portfolio/lead-generation/#email-finder" },
-          { "@type": "ListItem", "position": 2, "name": "A reusable lead discovery system", "url": "https://dannymaddock.com/portfolio/lead-generation/#discovery" },
-          { "@type": "ListItem", "position": 3, "name": "Outbound lead generation infrastructure", "url": "https://dannymaddock.com/portfolio/lead-generation/#outbound" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Automated email finding for a yoga business",
+            "url": "https://dannymaddock.com/portfolio/lead-generation/email-finder/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "A reusable lead discovery system",
+            "url": "https://dannymaddock.com/portfolio/lead-generation/discovery-system/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Outbound lead generation infrastructure",
+            "url": "https://dannymaddock.com/portfolio/lead-generation/outbound-pipeline/"
+          }
         ]
       }
-    },
-    {
-      "@type": "Person",
-      "name": "Danny Maddock",
-      "url": "https://dannymaddock.com",
-      "jobTitle": "Systems & Automation Consultant",
-      "sameAs": [
-        "https://www.upwork.com/freelancers/~01ee03b4f8411b630c",
-        "https://contra.com/danny_maddock_mg95uey0"
-      ],
-      "address": { "@type": "PostalAddress", "addressLocality": "Brighton", "addressCountry": "UK" }
     }
   ]
 }
-</script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="dac5d32b-0af2-4e4a-9d23-ffa6eaa5a9c3"></script>
-<noscript>
-  <style>
-    @media (max-width: 768px) {
-      /* Without JavaScript, keep every navigation link visible in normal flow. */
-      #nav-menu { position: static; display: flex !important; }
-      #nav-toggle { display: none !important; }
-      .nav-inner { height: auto !important; min-height: 60px; }
-      header.site-header { position: relative !important; }
-    }
-  </style>
-</noscript>
+  </script>
+  <script src="/portfolio/lead-generation/lg.js?v=dev" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="dac5d32b-0af2-4e4a-9d23-ffa6eaa5a9c3"></script>
 </head>
-<body style="background:#fff;">
-
+<body>
   <a href="#main-content" class="skip-link">Skip to content</a>
-
-  <header class="site-header" style="position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(17,24,39,0.08); background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);">
-    <nav aria-label="Primary">
-    <div class="nav-inner" style="max-width:1100px; margin:0 auto; padding:0 32px; height:60px; display:flex; align-items:center; justify-content:center;">
-      <ul id="nav-menu" style="display:flex; align-items:center; gap:36px; list-style:none; margin:0; padding:0; flex-wrap:wrap;">
-        <li><a href="/" style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(17,24,39,0.6);">Home</a></li>
-        <li><a href="/about/" style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(17,24,39,0.6);">About</a></li>
-        <li><a href="/portfolio/" aria-current="location" style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#111827; padding-bottom:4px; border-bottom:2px solid oklch(58% 0.19 292);">Portfolio</a></li>
-        <li><a href="/services/" style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(17,24,39,0.6);">Services</a></li>
-        <li><a href="/contact/" style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(17,24,39,0.6);">Contact</a></li>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
       </ul>
-      <button id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" style="display:none; background:none; border:none; cursor:pointer; padding:8px; margin-left:auto;" aria-label="Toggle navigation">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    </nav>
-  </header>
-
-  <main id="main-content" tabindex="-1">
-  <section class="intro-section" style="padding:56px 40px 88px; position:relative; z-index:1;">
-    <div class="portfolio-blueprint" aria-hidden="true" style="position:absolute; inset:0; opacity:0.15; z-index:0; pointer-events:none; transform:rotate(180deg);"></div>
-    <div style="max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:24px; position:relative; z-index:1;">
-
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Lead generation systems</span></nav>
-
-      <div style="margin-bottom:16px;">
-        <h1 style="font-size:clamp(2.4rem,5vw,3.6rem); font-weight:700; text-transform:lowercase; margin-bottom:20px;">lead generation <span style="color:oklch(58% 0.19 292);">systems</span></h1>
-        <p style="font-size:1.15rem; line-height:1.7; color:rgba(17,24,39,0.72); max-width:46em; margin:0;">Finding the right people is only half of lead generation. The rest is making sure the message arrives, the research is honest, and nobody gets contacted twice or after opting out. Here are three systems I have built. Each one grew out of the last: an email finder for a client, my own discovery system developed from that job, and a self-hosted outbound pipeline.</p>
-        <ul class="jump" aria-label="Jump to a project">
-          <li><a href="#email-finder">Email finder</a></li>
-          <li><a href="#discovery">Discovery system</a></li>
-          <li><a href="#outbound">Outbound pipeline</a></li>
+      <details class="mobile-nav">
+        <summary aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <ul class="mobile-links">
+          <li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/portfolio/" aria-current="location">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li>
         </ul>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Lead generation</span></nav>
+        <div class="row" style="margin-top:56px">
+          <div class="rail hero-rail"><div class="mono">// lead generation</div><div class="mono before-list">// three systems<br><span>email finder<br>discovery system<br>outbound pipeline</span></div></div>
+          <div class="content">
+            <h1>lead generation, <span class="purple">built three ways</span></h1>
+            <div class="hero-meta">
+              <p class="intro">Finding the right people is only half of lead generation. The rest is making sure the message arrives, the research is honest, and nobody is contacted twice or after opting out. These are three systems I have built. The second grew out of the first. The third is a different stack, built for an agency.</p>
+              <dl class="facts"><dt>systems</dt><dd>3, each with its own case study</dd><dt>platforms</dt><dd>Make, Airtable, n8n</dd><dt>client builds</dt><dd>2</dd><dt>own build</dt><dd>1</dd><dt>shared rule</dt><dd>Public sources, verified contacts</dd></dl>
+            </div>
+          </div>
+        </div>
       </div>
+    </header>
 
-<article id="email-finder" class="project" aria-labelledby="email-finder-title">
-        <p class="label">// client build · make · hunter</p>
-        <h2 id="email-finder-title">Automated teacher discovery and email finding</h2>
-        <p style="font-size:0.9rem;">A yoga business with a large email list. Client details are kept private.</p>
-
-        <h3>The problem</h3>
-        <p>The client wanted to grow its email list with verified yoga teachers worldwide, but had no scalable way to find them. Discovery was manual, emails were unverified, and nothing checked new names against the contacts it already had. Every teacher added meant several tools and manual steps: research, email lookup, verification and enrolment.</p>
-
-        <h3>What I built</h3>
-        <p>An end-to-end system that finds teachers from public sources, verifies their emails and enrols them into email sequences with no manual steps. It runs on two Make scenarios and works only from public web data, with no login scraping and no LinkedIn automation.</p>
-        <ul>
-          <li><strong>Searches the client controls.</strong> Locations and search templates sit in a Google Sheet, each with an Active toggle. The client can move focus to a new region or change a search without touching the automation.</li>
-          <li><strong>Even coverage.</strong> Every active location is combined with every active template. Each run takes the query that has waited longest, so no search repeats until all the others have had a turn.</li>
-          <li><strong>AI-powered discovery.</strong> Perplexity researches each query and returns teacher names, websites, companies and specialties.</li>
-          <li><strong>No duplicates.</strong> Each name is checked against a record of everyone already processed and against the client's existing contact database.</li>
-          <li><strong>Email found, then verified.</strong> Hunter looks for a business-domain email only. The flow splits three ways, by domain, by company name or by a fallback, so each result gets the best email available.</li>
-          <li><strong>A confidence filter.</strong> Only addresses with a Hunter confidence score of 85 or more are uploaded.</li>
-          <li><strong>Paced enrolment.</strong> A second scenario runs on its own schedule and spaces uploads 15 minutes apart to respect rate limits and protect deliverability. It adds each teacher to the client's email platform with the right tag and sequence.</li>
-          <li><strong>One bad record never blocks the rest.</strong> A failed upload is marked as an error and skipped while the queue carries on. Every action, error and count is logged.</li>
-        </ul>
-        <p>It was handed over with a written SOP and two video walkthroughs covering adding locations, adjusting the schedule and reading the logs.</p>
-
-        <h3>Result</h3>
-        <p>Teachers are found, verified and enrolled automatically, and the client steers the searches from a spreadsheet. No figures are claimed.</p>
-
-        <p class="tools"><strong>Tools:</strong> Make, Perplexity, Hunter, Google Sheets, Systeme.io.</p>
-        <div class="logos">
-          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
-          <img loading="lazy" decoding="async" src="/perplexity.svg" alt="Perplexity">
-          <img loading="lazy" decoding="async" src="/google-sheets.svg" alt="Google Sheets">
+    <section class="wrap" style="margin-top:80px" aria-labelledby="projects-title">
+      <div class="row">
+        <div class="rail"><div class="mono" style="margin-bottom:14px">// the projects</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="projects-title">three systems, three full case studies</h2>
+          <p class="stop-copy">Each case study has interactive walkthroughs of how the system makes its decisions. Open one to try it.</p>
         </div>
-      </article>
+      </div>
+      <div class="lineage" style="margin-top:36px">
+        <article class="proj-card reveal">
+          <div class="num">01 · client build</div>
+          <h3>Email finder for a yoga business</h3>
+          <p>Finds teachers from public sources, verifies their emails and enrols them into sequences, steered from a spreadsheet the client controls.</p>
+          <dl><dt>built with</dt><dd>Make, Perplexity, Hunter</dd><dt>key rule</dt><dd>Only 85+ email confidence is uploaded</dd><dt>pacing</dt><dd>15 minutes between uploads</dd></dl>
+          <a class="more-link" href="/portfolio/lead-generation/email-finder/">View the case study →<span class="sr"> Email finder for a yoga business</span></a>
+          <a class="cover" href="/portfolio/lead-generation/email-finder/" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="proj-card reveal">
+          <div class="num">02 · own build</div>
+          <h3>A reusable discovery system</h3>
+          <p>The same flow rebuilt with Airtable as the control layer and four chained Make scenarios, so a failure in one stage never stops the rest.</p>
+          <dl><dt>built with</dt><dd>Make, Airtable</dd><dt>developed from</dt><dd>The email finder</dd><dt>stages</dt><dd>4 chained scenarios</dd></dl>
+          <a class="more-link" href="/portfolio/lead-generation/discovery-system/">View the case study →<span class="sr"> A reusable discovery system</span></a>
+          <a class="cover" href="/portfolio/lead-generation/discovery-system/" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="proj-card reveal">
+          <div class="num">03 · client build</div>
+          <h3>Outbound lead generation infrastructure</h3>
+          <p>Deliverability first, then a self-hosted n8n pipeline that researches, scores and checks prospects before any campaign sends.</p>
+          <dl><dt>built with</dt><dd>n8n, PostgreSQL</dd><dt>live since</dt><dd>10 December 2026</dd><dt>results</dt><dd>None reported yet</dd></dl>
+          <a class="more-link" href="/portfolio/lead-generation/outbound-pipeline/">View the case study →<span class="sr"> Outbound lead generation infrastructure</span></a>
+          <a class="cover" href="/portfolio/lead-generation/outbound-pipeline/" tabindex="-1" aria-hidden="true"></a>
+        </article>
+      </div>
+    </section>
 
-      <article id="discovery" class="project" aria-labelledby="discovery-title">
-        <p class="label">// own build · make · airtable</p>
-        <h2 id="discovery-title">A reusable lead discovery system</h2>
-        <p style="font-size:0.9rem;">My own build, developed from the email finder above.</p>
-
-        <h3>The problem</h3>
-        <p>The first build taught me where this kind of system breaks. A spreadsheet is a brittle place to manage queries, and one big Make scenario with a router turns into nested filters that are hard to trace and risky to change. I wanted the same discovery-to-enrolment flow without those weak points.</p>
-
-        <h3>What I built</h3>
-        <p>A rebuild of the same flow, with Airtable as the control layer and the logic split into small stages that each do one job.</p>
-        <ul>
-          <li><strong>Airtable as the control layer.</strong> Each search is a record with a location, a search template, a priority, a status and a last-run time. Make writes its progress back, so the base shows what ran and what it found.</li>
-          <li><strong>Four chained scenarios.</strong> One fetches the next query, one runs discovery, one verifies emails with Hunter, and one handles enrolment. Data stores link them, instead of router modules.</li>
-          <li><strong>Isolated failures.</strong> A problem in one stage stops only that stage. Each scenario can be debugged or restarted on its own.</li>
-          <li><strong>The same safeguards.</strong> AI-powered discovery from public sources, de-duplication against existing contacts, low-confidence emails filtered out, and pacing between stages to protect deliverability.</li>
-          <li><strong>Record-level logging.</strong> Actions, errors and counts are logged against each record with a timestamp, in place of tab-by-tab checking in a sheet.</li>
-        </ul>
-
-        <h3>Result</h3>
-        <p>A discovery system that is easier to debug, restart and audit than the first build. It is my own tool, so no client results are claimed.</p>
-
-        <p class="tools"><strong>Tools:</strong> Make, Airtable, Perplexity, Hunter.</p>
-        <div class="logos">
-          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
-          <img loading="lazy" decoding="async" src="/airtable.svg" alt="Airtable">
-          <img loading="lazy" decoding="async" src="/perplexity.svg" alt="Perplexity">
+    <section class="wrap reveal" style="margin-top:112px" aria-labelledby="carry-title">
+      <div class="row">
+        <div class="rail"><div class="mono" style="margin-bottom:14px">// how 01 became 02</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="carry-title">what I kept, and what I changed</h2>
+          <p class="stop-copy">After the client build, I rebuilt the same flow for myself. The safeguards stayed. The way the system is controlled and split up changed.</p>
+          <ul class="carry" style="margin-top:28px;max-width:44em">
+            <li>Discovery from public sources<span>kept</span></li>
+            <li>De-duplication against existing contacts<span>kept</span></li>
+            <li>Low-confidence emails filtered out<span>kept</span></li>
+            <li>Pacing to protect deliverability<span>kept</span></li>
+            <li>Search queries<span>Google Sheets → Airtable</span></li>
+            <li>Architecture<span>one scenario with a router → four chained scenarios</span></li>
+            <li>Logging<span>Sheets and a Data Store → Airtable</span></li>
+          </ul>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article id="outbound" class="project" aria-labelledby="outbound-title">
-        <p class="label">// client build · n8n · self-hosted</p>
-        <h2 id="outbound-title">Outbound lead generation infrastructure</h2>
-        <p style="font-size:0.9rem;">Built for a new lead generation agency, and still being extended. Client details are kept private.</p>
-
-        <h3>The problem</h3>
-        <p>Cold email is a funnel. Mail that never reaches an inbox is never read, poor prospects waste sends, and unverified contacts damage sender reputation. The agency needed outbound it could trust from day one, with the whole chain working together and the ability to grow without being rebuilt.</p>
-
-        <h3>What I built</h3>
-        <p>The whole chain, not just a sending tool. Email deliverability came first, then a self-hosted pipeline that finds, researches, scores and enriches prospects, checks every contact against suppression lists, and hands them to campaigns.</p>
-        <div class="diagram">
-          <img src="/gtm-outbound-pipeline.svg" width="1200" height="500" loading="lazy" decoding="async" alt="Diagram of the outbound pipeline. Deliverability is built first: separate sending domains, several warmed-up inboxes with daily limits, and mail records checked by script. Then leads are discovered from public business directories, researched with every finding quoted, enriched within a credit cap, checked for suppression and duplicates then routed, and replies are read by a person with opt-outs suppressed.">
+    <section class="wrap reveal" style="margin-top:112px" aria-labelledby="inbound-title">
+      <div class="row">
+        <div class="rail"><div class="mono" style="margin-bottom:14px">// also</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="inbound-title">the inbound side</h2>
+          <p class="stop-copy">Lead generation also means handling what arrives. I built an AI screening system for an independent record label that checks each demo submission against the label’s approved genres, tags it, and sends the team a weekly Slack digest of what is waiting. It is a short build, but it follows the same idea: spend a person’s time on the submissions worth it.</p>
         </div>
-        <ol>
-          <li><strong>Deliverability first.</strong> Separate sending domains and several warmed-up inboxes with daily limits, with mail records checked by script. More capacity means adding inboxes.</li>
-          <li><strong>Discovery.</strong> Scheduled searches of public business directories, skipping anything already seen or owned by a group already covered.</li>
-          <li><strong>Research.</strong> A source reader for company pages and PDFs (HTML parsing, browser rendering, PDF text extraction, bounded OCR) that respects robots.txt, an AI model that extracts findings with a verbatim source quote for each, and checks against Companies House.</li>
-          <li><strong>Scoring.</strong> Companies are scored on signals such as hiring and fundraising. Records with weak evidence are excluded.</li>
-          <li><strong>Enrichment.</strong> Contact details are found in sequence, within a credit cap on each run.</li>
-          <li><strong>Safety checks.</strong> Every lead is checked against the suppression list, the sending platform's blocklist and duplicates before it is routed to a campaign by sector and company size. Named contacts go to named campaigns and generic mailboxes to a generic one.</li>
-          <li><strong>Replies and opt-outs.</strong> Replies are polled every two hours. Opt-outs and bounces are suppressed automatically, finished sequences get a six-month cooling-off period, and a person reads every reply, with no AI used on reply text.</li>
-        </ol>
-        <p>The pipeline runs on n8n and PostgreSQL on a private cloud server.</p>
+      </div>
+    </section>
 
-        <h3>Result</h3>
-        <p>Campaigns have been live since 10 December 2026. It is too early to report results, so I have not put any numbers here. I will add send, bounce and reply figures once there are enough to be honest about.</p>
-
-        <p class="tools"><strong>Tools:</strong> n8n, PostgreSQL, Instantly, Hunter, Claude API, Companies House API. Self-hosted.</p>
-        <div class="logos">
-          <img loading="lazy" decoding="async" src="/n8n.svg" alt="n8n">
-          <img loading="lazy" decoding="async" src="/claude.svg" alt="Claude">
+    <section class="wrap reveal" style="margin:112px auto 96px" aria-labelledby="faq-title">
+      <div class="row">
+        <div class="rail"><div class="mono" style="margin-bottom:14px">// questions</div></div>
+        <div class="content">
+          <h2 class="stop-title" id="faq-title">common questions</h2>
+          <dl class="faq">
+            <dt>What does cold email infrastructure involve?</dt>
+            <dd>Domains, inboxes, warm-up and daily limits, all in place before any message is sent. Deliverability is the first thing I build, because nothing else matters if mail does not reach an inbox. See the <a href="/portfolio/lead-generation/outbound-pipeline/">outbound pipeline</a>.</dd>
+            <dt>How do you automate lead research without guesswork?</dt>
+            <dd>Every finding carries a verbatim quote from its source, and records with weak evidence are excluded rather than guessed at.</dd>
+            <dt>Can the system run on my own infrastructure?</dt>
+            <dd>Yes. The outbound pipeline is self-hosted on n8n and PostgreSQL. See <a href="/services/#service-self-hosted">private and self-hosted systems</a> and <a href="/services/#service-automation">automation and integration</a> for how I work.</dd>
+          </dl>
         </div>
-      </article>
+      </div>
+    </section>
 
-
-      <aside class="project" aria-labelledby="inbound-title" style="box-shadow:none;">
-        <h2 id="inbound-title" style="font-size:1.3rem;">The inbound side</h2>
-        <p>Lead generation also means handling what arrives. I built an AI screening system for an independent record label that checks each demo submission against the label's approved genres, tags it, and sends the team a weekly Slack digest of what is waiting. It is a short build, but it is the same idea: spend a person's time on the submissions worth it.</p>
-      </aside>
-
-      <section class="project" aria-labelledby="faq-title" style="box-shadow:none;">
-        <h2 id="faq-title">Common questions</h2>
-        <dl class="faq">
-          <dt>What does cold email infrastructure involve?</dt>
-          <dd>Domains, inboxes, warm-up and daily limits, all in place before any message is sent. Deliverability is the first thing I build, because nothing else matters if mail does not reach an inbox.</dd>
-          <dt>How do you automate lead research without guesswork?</dt>
-          <dd>Every finding carries a verbatim quote from its source, and records with weak evidence are excluded rather than guessed at.</dd>
-          <dt>Can the system run on my own infrastructure?</dt>
-          <dd>Yes. The outbound pipeline is self-hosted on n8n and PostgreSQL. See <a href="/services/#service-self-hosted">private and self-hosted systems</a> and <a href="/services/#service-automation">automation and integration</a> for how I work.</dd>
-        </dl>
-      </section>
-
-    </div>
-  </section>
-
-  <section style="padding:64px 0; border-top:1px solid rgba(17,24,39,0.08); text-align:center;">
-    <p style="font-size:1.1rem; margin:0 0 24px;">Need a lead generation system that holds up?</p>
-    <a href="/contact/" style="background:oklch(58% 0.19 292); color:#fff; display:inline-block; padding:16px 36px; border-radius:10px; font-size:15px; font-weight:600;" class="build-link">Let's Talk</a>
-    <p style="font-size:14px; margin:24px 0 0;"><a href="/portfolio/">← All case studies</a></p>
-  </section>
-
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="row">
+          <div class="rail" style="min-height:0"></div>
+          <div class="content cta-body">
+            <div>
+              <h2 id="cta-title">need a lead generation system <span class="purple">that holds up</span>?</h2>
+              <p>Tell me who you want to reach and how you find them today. We’ll work out what the system should check before anyone is contacted.</p>
+            </div>
+            <a class="cta-btn" href="/contact/">Let's talk <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer style="border-top:1px solid rgba(17,24,39,0.08); padding:32px 0;">
-    <div style="max-width:1100px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-      <img loading="lazy" decoding="async" src="/dm-logo.svg" alt="Danny Maddock" style="height:36px; width:auto; object-fit:contain;">
-      <p style="font-size:13px; color:rgba(17,24,39,0.65); margin:0;">© 2026 Danny Maddock. Built with precision.</p>
-    </div>
-  </footer>
-
-  <script>
-    // The mobile menu is this page's only scripted interaction.
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-
-    function setMenuOpen(open) {
-      navMenu.classList.toggle('open', open);
-      navToggle.setAttribute('aria-expanded', String(open));
-    }
-
-    navToggle.addEventListener('click', function () {
-      setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-        navToggle.focus();
-      }
-    });
-  </script>
+  <footer class="site-footer"><div class="wrap footer-inner"><img src="/dm-logo.svg" alt="Danny Maddock" width="36" height="36" loading="lazy"><p>© 2026 Danny Maddock. Built with precision.</p></div></footer>
 </body>
 </html>
