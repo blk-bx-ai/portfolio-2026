@@ -139,6 +139,12 @@ Built from the `design_handoff_airtable_case_study/` v4 prototype, but recreated
 
 **Testing locally:** serve over HTTP (`python -m http.server`) — the in-app browser pane can stall CSS transitions and `requestAnimationFrame` when it isn't painting, so measure layout with transitions disabled and don't trust a frozen generator as a real bug.
 
+## Lead generation page (`portfolio/lead-generation/`)
+
+Plain static HTML (same inline-style pattern and nav as `portfolio/index.html`, no runtime). Three project sections (`#outbound`, `#discovery`, `#intake`) plus a short FAQ, `BreadcrumbList` + `CollectionPage` JSON-LD, listed in `sitemap.xml`, linked from the lead discovery card on `/portfolio/` and from the Automation section on `/services/`. Not in the global nav. The outbound pipeline diagram is `gtm-outbound-pipeline.svg` at the repo root.
+
+Content rules: clients stay anonymised (no agency, label or school names, domains or inbox names), no invented figures (the outbound project reports no results yet), and the school's "80%" data-entry claim is never used anywhere. Update the outbound section with real send/bounce/reply figures when Danny has them.
+
 ## Deployment
 
 GitHub Pages serving `master` at the repo root, custom domain via `CNAME` (`dannymaddock.com`). Pushing to `master` deploys immediately — there is no staging/preview step.
