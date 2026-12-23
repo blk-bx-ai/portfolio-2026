@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lead Generation Systems: Outbound, Discovery and Intake | Danny Maddock</title>
-  <meta name="description" content="Three lead generation systems I have built: a self-hosted outbound pipeline on n8n, an automated lead discovery system, and AI screening of inbound submissions.">
+<title>Lead Generation Systems: Email Finder, Discovery, Outbound | Danny Maddock</title>
+  <meta name="description" content="Three lead generation systems I have built: an email finder for a client, my own discovery system developed from it, and a self-hosted outbound pipeline.">
   <meta property="og:title" content="Lead Generation Systems — Danny Maddock">
-  <meta property="og:description" content="A self-hosted outbound pipeline, an automated lead discovery system and AI screening of inbound submissions, built with n8n, Make and Airtable.">
+  <meta property="og:description" content="An email finder for a client, a discovery system built from it, and a self-hosted outbound pipeline, built with Make, Airtable and n8n.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dannymaddock.com/portfolio/lead-generation/">
   <meta property="og:image" content="https://dannymaddock.com/og-image.png">
@@ -86,15 +86,15 @@
     {
       "@type": "CollectionPage",
       "name": "Lead generation systems",
-      "description": "Three lead generation systems built by Danny Maddock: a self-hosted outbound pipeline on n8n, an automated lead discovery system, and AI screening of inbound submissions.",
+      "description": "Three lead generation systems built by Danny Maddock: an email finder for a client, a discovery system developed from it, and a self-hosted outbound pipeline.",
       "url": "https://dannymaddock.com/portfolio/lead-generation/",
       "author": { "@type": "Person", "name": "Danny Maddock", "url": "https://dannymaddock.com/" },
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Outbound lead generation infrastructure", "url": "https://dannymaddock.com/portfolio/lead-generation/#outbound" },
-          { "@type": "ListItem", "position": 2, "name": "Automated lead discovery and verification", "url": "https://dannymaddock.com/portfolio/lead-generation/#discovery" },
-          { "@type": "ListItem", "position": 3, "name": "AI screening of inbound submissions", "url": "https://dannymaddock.com/portfolio/lead-generation/#intake" }
+          { "@type": "ListItem", "position": 1, "name": "Automated teacher discovery and email finding", "url": "https://dannymaddock.com/portfolio/lead-generation/#email-finder" },
+          { "@type": "ListItem", "position": 2, "name": "A reusable lead discovery system", "url": "https://dannymaddock.com/portfolio/lead-generation/#discovery" },
+          { "@type": "ListItem", "position": 3, "name": "Outbound lead generation infrastructure", "url": "https://dannymaddock.com/portfolio/lead-generation/#outbound" }
         ]
       }
     },
@@ -159,18 +159,80 @@
 
       <div style="margin-bottom:16px;">
         <h1 style="font-size:clamp(2.4rem,5vw,3.6rem); font-weight:700; text-transform:lowercase; margin-bottom:20px;">lead generation <span style="color:oklch(58% 0.19 292);">systems</span></h1>
-        <p style="font-size:1.15rem; line-height:1.7; color:rgba(17,24,39,0.72); max-width:46em; margin:0;">Finding the right people is only half of lead generation. The rest is making sure the message arrives, the research is honest, and nobody gets contacted twice or after opting out. Here are three systems I have built, from a self-hosted outbound pipeline to the screening of inbound submissions.</p>
+        <p style="font-size:1.15rem; line-height:1.7; color:rgba(17,24,39,0.72); max-width:46em; margin:0;">Finding the right people is only half of lead generation. The rest is making sure the message arrives, the research is honest, and nobody gets contacted twice or after opting out. Here are three systems I have built. Each one grew out of the last: an email finder for a client, my own discovery system developed from that job, and a self-hosted outbound pipeline.</p>
         <ul class="jump" aria-label="Jump to a project">
-          <li><a href="#outbound">Outbound infrastructure</a></li>
-          <li><a href="#discovery">Lead discovery</a></li>
-          <li><a href="#intake">Inbound screening</a></li>
+          <li><a href="#email-finder">Email finder</a></li>
+          <li><a href="#discovery">Discovery system</a></li>
+          <li><a href="#outbound">Outbound pipeline</a></li>
         </ul>
       </div>
 
+<article id="email-finder" class="project" aria-labelledby="email-finder-title">
+        <p class="label">// client build · make · hunter</p>
+        <h2 id="email-finder-title">Automated teacher discovery and email finding</h2>
+        <p style="font-size:0.9rem;">A yoga business with a large email list. Client details are kept private.</p>
+
+        <h3>The problem</h3>
+        <p>The client wanted to grow its email list with verified yoga teachers worldwide, but had no scalable way to find them. Discovery was manual, emails were unverified, and nothing checked new names against the contacts it already had. Every teacher added meant several tools and manual steps: research, email lookup, verification and enrolment.</p>
+
+        <h3>What I built</h3>
+        <p>An end-to-end system that finds teachers from public sources, verifies their emails and enrols them into email sequences with no manual steps. It runs on two Make scenarios and works only from public web data, with no login scraping and no LinkedIn automation.</p>
+        <ul>
+          <li><strong>Searches the client controls.</strong> Locations and search templates sit in a Google Sheet, each with an Active toggle. The client can move focus to a new region or change a search without touching the automation.</li>
+          <li><strong>Even coverage.</strong> Every active location is combined with every active template. Each run takes the query that has waited longest, so no search repeats until all the others have had a turn.</li>
+          <li><strong>AI-powered discovery.</strong> Perplexity researches each query and returns teacher names, websites, companies and specialties.</li>
+          <li><strong>No duplicates.</strong> Each name is checked against a record of everyone already processed and against the client's existing contact database.</li>
+          <li><strong>Email found, then verified.</strong> Hunter looks for a business-domain email only. The flow splits three ways, by domain, by company name or by a fallback, so each result gets the best email available.</li>
+          <li><strong>A confidence filter.</strong> Only addresses with a Hunter confidence score of 85 or more are uploaded.</li>
+          <li><strong>Paced enrolment.</strong> A second scenario runs on its own schedule and spaces uploads 15 minutes apart to respect rate limits and protect deliverability. It adds each teacher to the client's email platform with the right tag and sequence.</li>
+          <li><strong>One bad record never blocks the rest.</strong> A failed upload is marked as an error and skipped while the queue carries on. Every action, error and count is logged.</li>
+        </ul>
+        <p>It was handed over with a written SOP and two video walkthroughs covering adding locations, adjusting the schedule and reading the logs.</p>
+
+        <h3>Result</h3>
+        <p>Teachers are found, verified and enrolled automatically, and the client steers the searches from a spreadsheet. No figures are claimed.</p>
+
+        <p class="tools"><strong>Tools:</strong> Make, Perplexity, Hunter, Google Sheets, Systeme.io.</p>
+        <div class="logos">
+          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
+          <img loading="lazy" decoding="async" src="/perplexity.svg" alt="Perplexity">
+          <img loading="lazy" decoding="async" src="/google-sheets.svg" alt="Google Sheets">
+        </div>
+      </article>
+
+      <article id="discovery" class="project" aria-labelledby="discovery-title">
+        <p class="label">// own build · make · airtable</p>
+        <h2 id="discovery-title">A reusable lead discovery system</h2>
+        <p style="font-size:0.9rem;">My own build, developed from the email finder above.</p>
+
+        <h3>The problem</h3>
+        <p>The first build taught me where this kind of system breaks. A spreadsheet is a brittle place to manage queries, and one big Make scenario with a router turns into nested filters that are hard to trace and risky to change. I wanted the same discovery-to-enrolment flow without those weak points.</p>
+
+        <h3>What I built</h3>
+        <p>A rebuild of the same flow, with Airtable as the control layer and the logic split into small stages that each do one job.</p>
+        <ul>
+          <li><strong>Airtable as the control layer.</strong> Each search is a record with a location, a search template, a priority, a status and a last-run time. Make writes its progress back, so the base shows what ran and what it found.</li>
+          <li><strong>Four chained scenarios.</strong> One fetches the next query, one runs discovery, one verifies emails with Hunter, and one handles enrolment. Data stores link them, instead of router modules.</li>
+          <li><strong>Isolated failures.</strong> A problem in one stage stops only that stage. Each scenario can be debugged or restarted on its own.</li>
+          <li><strong>The same safeguards.</strong> AI-powered discovery from public sources, de-duplication against existing contacts, low-confidence emails filtered out, and pacing between stages to protect deliverability.</li>
+          <li><strong>Record-level logging.</strong> Actions, errors and counts are logged against each record with a timestamp, in place of tab-by-tab checking in a sheet.</li>
+        </ul>
+
+        <h3>Result</h3>
+        <p>A discovery system that is easier to debug, restart and audit than the first build. It is my own tool, so no client results are claimed.</p>
+
+        <p class="tools"><strong>Tools:</strong> Make, Airtable, Perplexity, Hunter.</p>
+        <div class="logos">
+          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
+          <img loading="lazy" decoding="async" src="/airtable.svg" alt="Airtable">
+          <img loading="lazy" decoding="async" src="/perplexity.svg" alt="Perplexity">
+        </div>
+      </article>
+
       <article id="outbound" class="project" aria-labelledby="outbound-title">
-        <p class="label">// outbound · n8n · self-hosted</p>
+        <p class="label">// client build · n8n · self-hosted</p>
         <h2 id="outbound-title">Outbound lead generation infrastructure</h2>
-        <p style="font-size:0.9rem;">A new lead generation agency. Client details are kept private.</p>
+        <p style="font-size:0.9rem;">Built for a new lead generation agency, and still being extended. Client details are kept private.</p>
 
         <h3>The problem</h3>
         <p>Cold email is a funnel. Mail that never reaches an inbox is never read, poor prospects waste sends, and unverified contacts damage sender reputation. The agency needed outbound it could trust from day one, with the whole chain working together and the ability to grow without being rebuilt.</p>
@@ -201,65 +263,11 @@
         </div>
       </article>
 
-      <article id="discovery" class="project" aria-labelledby="discovery-title">
-        <p class="label">// discovery · make · airtable</p>
-        <h2 id="discovery-title">Automated lead discovery and verification</h2>
-        <p style="font-size:0.9rem;">A growing agency. Client details are kept private.</p>
 
-        <h3>The problem</h3>
-        <p>The agency was spending hours each week finding, verifying and logging prospects by hand before any outreach could begin.</p>
-
-        <h3>What I built</h3>
-        <p>A Make scenario that sources prospects from public web data, checks their contact details automatically, and pushes structured records into the CRM. Airtable manages the query layer and the routing throughout.</p>
-        <ul>
-          <li><strong>A rotating query queue.</strong> Search queries live in Airtable. Each run takes the one used least recently, so every query gets its turn.</li>
-          <li><strong>Search, then qualify.</strong> An AI search step returns a list of prospects. A second AI step judges which are a fit, pulls out the details, and drafts a short personalised opening line.</li>
-          <li><strong>Structured output.</strong> The result is turned into strict, machine-readable records so each lead can be processed one at a time.</li>
-          <li><strong>No repeats.</strong> Each person is matched on name and company against a record of everyone already processed.</li>
-          <li><strong>Email found, then verified.</strong> Where a name and website are known, the system looks up that person's email. Where the name is missing, it searches the domain for a senior contact. Every address is verified before it is used.</li>
-          <li><strong>A clean handoff.</strong> Leads already in the CRM are not added again, and anything that fails a step is logged and flagged for manual review rather than lost.</li>
-        </ul>
-
-        <h3>Result</h3>
-        <p>A research layer that runs without anyone prospecting by hand. Verified, de-duplicated leads arrive in the CRM ready for outreach. No figures are claimed.</p>
-
-        <p class="tools"><strong>Tools:</strong> Make, Airtable, Perplexity, Gemini, Hunter.</p>
-        <div class="logos">
-          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
-          <img loading="lazy" decoding="async" src="/airtable.svg" alt="Airtable">
-          <img loading="lazy" decoding="async" src="/perplexity.svg" alt="Perplexity">
-          <img loading="lazy" decoding="async" src="/gemini.svg" alt="Gemini">
-        </div>
-      </article>
-
-      <article id="intake" class="project" aria-labelledby="intake-title">
-        <p class="label">// inbound · make · airtable</p>
-        <h2 id="intake-title">AI screening of inbound submissions</h2>
-        <p style="font-size:0.9rem;">An independent record label. Client details are kept private.</p>
-
-        <h3>The problem</h3>
-        <p>The label received a high volume of demo submissions. Each track was reviewed by hand with no structured way to screen, categorise or prioritise. Demos sat in inboxes and shared folders, good ones were buried, and time went on poor genre fits.</p>
-
-        <h3>What I built</h3>
-        <p>This one works on the inbound side. The same principle applies: spend a person's time on the submissions worth it.</p>
-        <ul>
-          <li><strong>One front door.</strong> An Airtable form collects a SoundCloud link and the artist's details.</li>
-          <li><strong>Automatic screening.</strong> Make pulls the track's details from the SoundCloud API, and an AI model checks them against the label's approved genre list, flags relevance and tags the submission. The result is written to Airtable.</li>
-          <li><strong>A review dashboard.</strong> The A&amp;R team works through submissions in an Airtable Interfaces dashboard, with views for new and rejected demos.</li>
-          <li><strong>A weekly digest.</strong> Every Monday at 8am, a Make scenario posts the past week's unreviewed demos to Slack, with the tracks embedded so they can be played in place.</li>
-        </ul>
-        <p>It was built in three weeks in August 2025. It first accepted SoundCloud, Bandcamp and file uploads. After Bandcamp locked its API, the client chose SoundCloud only.</p>
-
-        <h3>Result</h3>
-        <p>Submissions are screened, tagged and organised automatically, and nothing waits unseen. No figures are claimed.</p>
-
-        <p class="tools"><strong>Tools:</strong> Airtable, Airtable Interfaces, Make, an AI model, SoundCloud API, Slack.</p>
-        <div class="logos">
-          <img loading="lazy" decoding="async" src="/airtable.svg" alt="Airtable">
-          <img loading="lazy" decoding="async" src="/make.svg" alt="Make">
-          <img loading="lazy" decoding="async" src="/slack.svg" alt="Slack">
-        </div>
-      </article>
+      <aside class="project" aria-labelledby="inbound-title" style="box-shadow:none;">
+        <h2 id="inbound-title" style="font-size:1.3rem;">The inbound side</h2>
+        <p>Lead generation also means handling what arrives. I built an AI screening system for an independent record label that checks each demo submission against the label's approved genres, tags it, and sends the team a weekly Slack digest of what is waiting. It is a short build, but it is the same idea: spend a person's time on the submissions worth it.</p>
+      </aside>
 
       <section class="project" aria-labelledby="faq-title" style="box-shadow:none;">
         <h2 id="faq-title">Common questions</h2>
